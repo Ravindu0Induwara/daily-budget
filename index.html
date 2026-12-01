@@ -95,7 +95,7 @@ dialog select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px
 </section>
 
 <section class="card">
-  <div class="row" style="align-items:center;margin-bottom:12px"><div class="tabs" id="vtabs" style="margin:0"><button data-v="week" class="on">This week</button><button data-v="month">This month</button></div><button class="link" id="editBud">✏️ Set / edit budget</button></div>
+  <div class="row" style="align-items:center;margin-bottom:12px"><div class="tabs" id="vtabs" style="margin:0"><button data-v="week" id="vPeriodBtn" class="on">This week</button><button data-v="month">This month</button></div><button class="link" id="editBud">✏️ Set / edit budget</button></div>
   <div class="row">
     <div class="stat"><span>Spent</span><b id="mSpent"></b></div>
     <div class="stat"><span>Budget</span><b id="mBudget"></b></div>
@@ -112,7 +112,7 @@ dialog select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px
 
 <section class="card">
   <h2>By category</h2>
-  <div class="tabs" id="tabs"><button data-r="today" class="on">Today</button><button data-r="week">This week</button><button data-r="month">This month</button></div>
+  <div class="tabs" id="tabs"><button data-r="today" class="on">Today</button><button data-r="week" id="cPeriodBtn">This week</button><button data-r="month">This month</button></div>
   <div class="donutwrap"><svg id="donut" viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"></svg><div class="legend" id="legend" style="flex:1;min-width:215px"></div></div>
 </section>
 
@@ -137,8 +137,13 @@ dialog select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px
 <dialog id="dlg">
   <form method="dialog" id="setForm">
     <h2>Budget settings</h2>
-    <label for="sBud">Weekly budget amount</label><input id="sBud" type="number" inputmode="decimal" min="0" step="any">
-    <label for="sStart">Week starts on</label><input id="sStart" type="date"><label for="sCur">Currency symbol</label><input id="sCur" type="text" maxlength="4">
+    <label for="sBud">Budget amount</label><input id="sBud" type="number" inputmode="decimal" min="0" step="any">
+    <div class="row">
+      <div style="flex:1"><label for="sStart">From</label><input id="sStart" type="date"></div>
+      <div style="flex:1"><label for="sEnd">To</label><input id="sEnd" type="date"></div>
+    </div>
+    <div class="sub" id="sHint" style="margin-top:6px"></div>
+    <label for="sCur">Currency symbol</label><input id="sCur" type="text" maxlength="4">
     <div style="display:flex;gap:8px;margin-top:16px"><button type="button" class="link" id="sCancel" style="flex:1">Cancel</button><button type="submit" class="link" id="sSave" value="ok" style="flex:1;background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700">Save</button></div>
   </form>
 </dialog>
@@ -154,7 +159,11 @@ const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>key(new Date());
 const parseDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));if(!m)return null;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?d:null};
-const weekMonth=s=>{const d=parseDate(s);if(!d)return String(s||'').slice(0,7);d.setDate(d.getDate()+3);return key(d).slice(0,7)};
+const addDays=(s,n)=>{const d=parseDate(s);if(!d)return s;d.setDate(d.getDate()+n);return key(d)};
+const diffDays=(a,b)=>{const da=typeof a==='string'?parseDate(a):a,db=typeof b==='string'?parseDate(b):b;return da&&db?Math.round((db-da)/864e5):0};
+const getEnd=w=>w&&w.end&&parseDate(w.end)&&w.end>=w.start?w.end:addDays(w.start,6);
+const periodDays=w=>diffDays(w.start,getEnd(w))+1;
+const weekMonth=w=>{const s=typeof w==='string'?w:w.start,n=typeof w==='string'?7:periodDays(w);return addDays(s,Math.floor((n-1)/2)).slice(0,7)};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let uid=Date.now();const nextId=()=>(uid=Math.max(Date.now(),uid+1));
 
@@ -168,7 +177,7 @@ try{
       S.exp=S.exp.filter(x=>x&&Number.isFinite(+x.amt)&&+x.amt>0&&typeof x.date==='string').map(x=>({...x,amt:+x.amt}));
       S.sav=Array.isArray(S.sav)?S.sav.filter(x=>x&&Number.isFinite(+x.amt)&&+x.amt>0&&typeof x.date==='string').map(x=>({...x,amt:+x.amt})):[];
       if(S.wb&&!Array.isArray(S.wb))delete S.wb;
-      if(Array.isArray(S.wb))S.wb=S.wb.filter(w=>w&&parseDate(w.start)&&Number.isFinite(+w.amt)&&+w.amt>0).map(w=>({start:w.start,amt:+w.amt}));
+      if(Array.isArray(S.wb))S.wb=S.wb.filter(w=>w&&parseDate(w.start)&&Number.isFinite(+w.amt)&&+w.amt>0).map(w=>({start:w.start,end:getEnd(w),amt:+w.amt}));
       S.cur=(typeof S.cur==='string'&&S.cur.trim())?S.cur.trim():'Rs';
     }
   }
@@ -275,39 +284,65 @@ $('list').addEventListener('keydown',e=>{
   if(n&&!n.querySelector('input')){e.preventDefault();editNote(n)}
 });
 
-let editingStart=null;
+let editingStart=null,endTouched=false,spanDays=7;
+const updateSetHint=()=>{
+  const st=$('sStart').value,en=$('sEnd').value,b=parseFloat($('sBud').value),cur=$('sCur').value.trim()||S.cur;
+  if(!parseDate(st)||!parseDate(en)){$('sHint').textContent='';return}
+  if(en<st){$('sHint').textContent='End date must be on or after start date.';$('sHint').style.color='var(--bad)';return}
+  const days=diffDays(st,en)+1;
+  $('sHint').style.color='var(--mute)';
+  $('sHint').textContent=`${days} day${days>1?'s':''}${days===7?' (1 week)':''}`+(Number.isFinite(b)&&b>0?` · ${cur} ${Math.round(b/days).toLocaleString()}/day`:'');
+};
 const openSet=()=>{
-  const t=today(),tdDate=parseDate(t);
-  const l=[...(S.wb||[])].filter(w=>w.start<=t).sort((a,b)=>b.start.localeCompare(a.start))[0];
-  const ls=l?parseDate(l.start):null;
-  const inW=l&&ls&&Math.round((tdDate-ls)/864e5)<7;
-  editingStart=inW?l.start:null;
+  const t=today();
+  const active=[...(S.wb||[])].filter(w=>w.start<=t&&t<=getEnd(w)).sort((a,b)=>b.start.localeCompare(a.start))[0];
+  const l=active||[...(S.wb||[])].filter(w=>w.start<=t).sort((a,b)=>b.start.localeCompare(a.start))[0];
+  editingStart=active?active.start:null;
+  const st=active?active.start:t,en=active?getEnd(active):addDays(t,6);
+  spanDays=diffDays(st,en)+1;
+  endTouched=false;
   $('sBud').value=l?l.amt:'';
-  $('sStart').value=inW?l.start:t;
+  $('sStart').value=st;
+  $('sEnd').value=en;
   $('sCur').value=S.cur;
+  updateSetHint();
   $('dlg').showModal();
   $('sBud').select();
 };
 $('setBtn').onclick=openSet;$('editBud').onclick=openSet;
 $('sCancel').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('sStart').addEventListener('input',()=>{
+  const st=$('sStart').value;
+  if(parseDate(st)&&(!endTouched||!$('sEnd').value||$('sEnd').value<st))$('sEnd').value=addDays(st,spanDays-1);
+  updateSetHint();
+});
+$('sEnd').addEventListener('input',()=>{
+  endTouched=true;
+  const st=$('sStart').value,en=$('sEnd').value;
+  if(parseDate(st)&&parseDate(en)&&en>=st)spanDays=diffDays(st,en)+1;
+  updateSetHint();
+});
+$('sBud').addEventListener('input',updateSetHint);
+$('sCur').addEventListener('input',updateSetHint);
 $('setForm').addEventListener('submit',e=>{
   const raw=$('sBud').value.trim();
   if(raw!==''){
     const b=parseFloat(raw);
     if(!(Number.isFinite(b)&&b>0)){e.preventDefault();$('sBud').focus();toast('Enter a budget amount greater than 0');return}
-    const st=$('sStart').value||today();
+    const st=$('sStart').value||today(),en=$('sEnd').value||addDays(st,6);
+    if(en<st){e.preventDefault();$('sEnd').focus();toast('End date must be on or after start date');return}
     S.wb=S.wb||[];
     if(editingStart&&editingStart!==st){
       const target=S.wb.find(w=>w.start===st);
-      if(target){target.amt=b;S.wb=S.wb.filter(w=>w.start!==editingStart)}
+      if(target){target.amt=b;target.end=en;S.wb=S.wb.filter(w=>w.start!==editingStart)}
       else{
         const prev=S.wb.find(w=>w.start===editingStart);
-        if(prev){prev.start=st;prev.amt=b}else S.wb.push({start:st,amt:b});
+        if(prev){prev.start=st;prev.end=en;prev.amt=b}else S.wb.push({start:st,end:en,amt:b});
       }
     }else{
       const ex=S.wb.find(w=>w.start===st);
-      if(ex)ex.amt=b;else S.wb.push({start:st,amt:b});
+      if(ex){ex.amt=b;ex.end=en}else S.wb.push({start:st,end:en,amt:b});
     }
     S.budget=b;S.start=st;
   }
@@ -327,13 +362,19 @@ function render(){
   const now=new Date(),td=today(),ym=td.slice(0,7);
   const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
   if(!S.start)S.start=td;
-  if(!S.wb){S.wb=S.budget>0?[{start:S.start,amt:S.budget}]:[];save()}
-  const an=[...S.wb].filter(w=>w.start<=td).sort((a,b)=>b.start.localeCompare(a.start))[0];
-  const sd=parseDate(an?an.start:td)||new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  const df=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-sd)/864e5);
-  const k=Math.max(0,Math.floor(df/7)),dow=Math.max(0,df-7*k);
-  const ws=new Date(sd.getFullYear(),sd.getMonth(),sd.getDate()+7*k),we=new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+6);
-  const wsK=key(ws),weK=key(we),wkB=an&&k===0?an.amt:0,daily=wkB/7;
+  if(!S.wb){S.wb=S.budget>0?[{start:S.start,end:addDays(S.start,6),amt:S.budget}]:[];save()}
+  const active=[...S.wb].filter(w=>w.start<=td&&td<=getEnd(w)).sort((a,b)=>b.start.localeCompare(a.start))[0];
+  let wsK,weK,daysTotal,wkB;
+  if(active){
+    wsK=active.start;weK=getEnd(active);daysTotal=diffDays(wsK,weK)+1;wkB=active.amt;
+  }else{
+    const last=[...S.wb].filter(w=>w.start<=td).sort((a,b)=>b.start.localeCompare(a.start))[0];
+    if(last){const base=addDays(getEnd(last),1),k=Math.max(0,Math.floor(diffDays(base,td)/7));wsK=addDays(base,7*k);weK=addDays(wsK,6)}
+    else{wsK=td;weK=addDays(td,6)}
+    daysTotal=7;wkB=0;
+  }
+  const ws=parseDate(wsK),we=parseDate(weK),daily=wkB/daysTotal,isWeek=daysTotal===7,pName=isWeek?'This week':'This period';
+  $('vPeriodBtn').textContent=pName;$('cPeriodBtn').textContent=pName;
   $('dateLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
   const mon=S.exp.filter(x=>x.date.startsWith(ym)),tod=S.exp.filter(x=>x.date===td),wkExp=S.exp.filter(x=>x.date>=wsK&&x.date<=weK);
   const tSum=tod.reduce((s,x)=>s+x.amt,0),mSum=mon.reduce((s,x)=>s+x.amt,0),wSum=wkExp.reduce((s,x)=>s+x.amt,0);
@@ -341,21 +382,21 @@ function render(){
   // today
   $('todayAmt').textContent=fmt(tSum);
   const leftT=daily-tSum;
-  $('todayNote').innerHTML=daily<=0?'No budget for this week. Tap Set / edit budget to add one.':leftT>=0?`<span style="color:var(--ok);font-weight:700">${esc(fmt(leftT))} left</span> of ${esc(fmt(daily))} daily budget`:`<span style="color:var(--bad);font-weight:700">${esc(fmt(-leftT))} over</span> your ${esc(fmt(daily))} daily budget`;
+  $('todayNote').innerHTML=daily<=0?`No budget for this ${isWeek?'week':'period'}. Tap Set / edit budget to add one.`:leftT>=0?`<span style="color:var(--ok);font-weight:700">${esc(fmt(leftT))} left</span> of ${esc(fmt(daily))} daily budget`:`<span style="color:var(--bad);font-weight:700">${esc(fmt(-leftT))} over</span> your ${esc(fmt(daily))} daily budget`;
   const pct=daily>0?Math.min(tSum/daily,1):0,col=daily<=0?'var(--acc)':tSum>daily?'var(--bad)':tSum>daily*.8?'#e0a02b':'var(--ok)',RC=2*Math.PI*46;
   $('ring').innerHTML=`<circle cx="56" cy="56" r="46" fill="none" stroke="var(--chip)" stroke-width="12"/><circle cx="56" cy="56" r="46" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${pct*RC} ${RC}" transform="rotate(-90 56 56)"/><text x="56" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${Math.round(daily>0?tSum/daily*100:0)}%</text>`;
 
-  // week / month
-  const mBuds=S.wb.filter(w=>weekMonth(w.start)===ym);
+  // period / month
+  const mBuds=S.wb.filter(w=>weekMonth(w)===ym);
   const isW=view==='week',vSum=isW?wSum:mSum,B=isW?wkB:mBuds.reduce((s,w)=>s+w.amt,0);
   $('mSpent').textContent=fmt(vSum);$('mBudget').textContent=fmt(B);
   const svIn=S.sav.filter(x=>x.type!=='out').filter(x=>isW?(x.date>=wsK&&x.date<=weK):x.date.startsWith(ym)).reduce((s,x)=>s+x.amt,0);
   const left=B-vSum-svIn;
   if(B<=0){$('mLeftL').textContent='Left';$('mLeft').textContent='—';$('mLeft').style.color='var(--mute)'}
   else{$('mLeftL').textContent=left>=0?'Left':'Over';$('mLeft').textContent=fmt(Math.abs(left));$('mLeft').style.color=left>=0?'var(--ok)':'var(--bad)'}
-  const dleft=isW?7-dow:dim-now.getDate()+1;
+  const dleft=isW?Math.max(1,diffDays(td,weK)+1):dim-now.getDate()+1;
   const fd=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
-  $('mNote').textContent=(isW?'Week: '+fd(ws)+' to '+fd(we)+'. ':'')+(svIn>0?'Saved '+fmt(svIn)+' so far. ':'')+(B<=0?'No budget added yet. Tap Set / edit budget to add one.':left>=0?(isW?`You can spend about ${fmt(left/dleft)} a day for the remaining ${dleft} day${dleft>1?'s':''}.`:(()=>{const nB=mBuds.length;return `Total of ${nB} weekly budget${nB>1?'s':''} added this month. ${fmt(left)} still unspent.`})()):'You are over '+(isW?'your weekly budget.':'the weekly budgets added this month.'));
+  $('mNote').textContent=(isW?(isWeek?`Week: ${fd(ws)} to ${fd(we)}. `:`Period: ${fd(ws)} to ${fd(we)} (${daysTotal} days). `):'')+(svIn>0?'Saved '+fmt(svIn)+' so far. ':'')+(B<=0?'No budget added yet. Tap Set / edit budget to add one.':left>=0?(isW?`You can spend about ${fmt(left/dleft)} a day for the remaining ${dleft} day${dleft>1?'s':''}.`:(()=>{const nB=mBuds.length;return `Total of ${nB} budget${nB>1?'s':''} added this month. ${fmt(left)} still unspent.`})()):'You are over '+(isW?(isWeek?'your weekly budget.':'your period budget.'):'the budgets added this month.'));
 
   // bars
   const days=Array.from({length:dim},()=>0);
@@ -370,7 +411,7 @@ function render(){
   });
   if(daily>0)b+=`<line x1="0" x2="${W}" y1="${y(daily)}" y2="${y(daily)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/>`;
   $('bars').setAttribute('viewBox',`0 0 ${W} ${H}`);$('bars').style.minWidth=Math.min(W,640)+'px';$('bars').innerHTML=b;
-  $('barsNote').textContent=daily>0?'Dashed line is your daily budget.':'Add a weekly budget to see your daily limit.';
+  $('barsNote').textContent=daily>0?'Dashed line is your daily budget.':'Add a budget to see your daily limit.';
 
   // category
   const src=range==='today'?tod:range==='week'?wkExp:mon,tot=src.reduce((s,x)=>s+x.amt,0);
@@ -382,7 +423,7 @@ function render(){
   const dep=S.sav.filter(x=>x.type!=='out').reduce((s,x)=>s+x.amt,0),out=S.sav.filter(x=>x.type==='out').reduce((s,x)=>s+x.amt,0);
   $('svTotal').textContent=fmt(dep);$('svBal').textContent=fmt(dep-out);
   $('svNote').textContent='Saved '+fmt(dep)+', spent from savings '+fmt(out)+'.';
-  $('svPL').textContent=isW?'Saved this week':'Saved this month';$('svPeriod').textContent=fmt(svIn);
+  $('svPL').textContent=isW?(isWeek?'Saved this week':'Saved this period'):'Saved this month';$('svPeriod').textContent=fmt(svIn);
   const slSorted=[...S.sav].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
   const sl=slSorted.slice(0,svShowAll?slSorted.length:30);
   $('svMoreBtn').hidden=S.sav.length<=30;$('svMoreBtn').textContent=svShowAll?'Show less':'Show all';
