@@ -11,91 +11,162 @@
 <meta name="theme-color" content="#0e7c86">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f4;--card:#fff;--ink:#12202b;--mute:#6b7a86;--line:#dde4e9;--acc:#0e7c86;--bad:#d64545;--ok:#1f9d6b;--warn:#e0a02b;--chip:#f3f6f8;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d151b;--card:#16212a;--ink:#e8eef2;--mute:#8fa0ac;--line:#263543;--acc:#3cc0cc;--chip:#1d2b36;--bad:#ef6b6b;--ok:#47c795;--warn:#f0b949;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0d151b;--card:#16212a;--ink:#e8eef2;--mute:#8fa0ac;--line:#263543;--acc:#3cc0cc;--chip:#1d2b36;--bad:#ef6b6b;--ok:#47c795;--warn:#f0b949;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{
+  --bg:#e9f1f5;
+  --mesh1:rgba(14,124,134,.22);--mesh2:rgba(56,189,248,.18);--mesh3:rgba(31,157,107,.16);
+  --card:rgba(255,255,255,.58);--card-solid:#ffffff;--ink:#0f1d28;--mute:#556573;
+  --line:rgba(255,255,255,.65);--edge:rgba(15,29,40,.08);--spec:rgba(255,255,255,.85);
+  --acc:#0e7c86;--acc-soft:rgba(14,124,134,.14);--bad:#d64545;--ok:#189262;--warn:#cf8a17;
+  --chip:rgba(255,255,255,.52);--dock:rgba(255,255,255,.72);
+  --shadow:0 10px 32px rgba(15,32,48,.08),0 2px 8px rgba(15,32,48,.04);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#091118;
+  --mesh1:rgba(60,192,204,.22);--mesh2:rgba(59,130,246,.18);--mesh3:rgba(71,199,149,.16);
+  --card:rgba(22,34,45,.60);--card-solid:#16222d;--ink:#eef4f8;--mute:#98aab8;
+  --line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.08);--spec:rgba(255,255,255,.18);
+  --acc:#45d0dc;--acc-soft:rgba(69,208,220,.16);--bad:#ff7474;--ok:#47d19c;--warn:#f5be4f;
+  --chip:rgba(255,255,255,.08);--dock:rgba(20,31,42,.74);
+  --shadow:0 14px 36px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.25);
+  color-scheme:dark
+}}
+:root[data-theme="dark"]{
+  --bg:#091118;
+  --mesh1:rgba(60,192,204,.22);--mesh2:rgba(59,130,246,.18);--mesh3:rgba(71,199,149,.16);
+  --card:rgba(22,34,45,.60);--card-solid:#16222d;--ink:#eef4f8;--mute:#98aab8;
+  --line:rgba(255,255,255,.14);--edge:rgba(255,255,255,.08);--spec:rgba(255,255,255,.18);
+  --acc:#45d0dc;--acc-soft:rgba(69,208,220,.16);--bad:#ff7474;--ok:#47d19c;--warn:#f5be4f;
+  --chip:rgba(255,255,255,.08);--dock:rgba(20,31,42,.74);
+  --shadow:0 14px 36px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.25);
+  color-scheme:dark
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.4}
-main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
-h1{font-size:15px;font-weight:500;color:var(--mute);margin:0}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
-h2{font-size:15px;margin:0 0 12px;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Segoe UI,sans-serif;line-height:1.45;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(45vw 45vw at 15% 10%,var(--mesh1),transparent 70%),
+    radial-gradient(50vw 50vw at 88% 18%,var(--mesh2),transparent 72%),
+    radial-gradient(55vw 55vw at 50% 90%,var(--mesh3),transparent 70%);
+  filter:blur(28px)}
+main{max-width:600px;margin:0 auto;padding:14px 14px calc(108px + env(safe-area-inset-bottom,0px))}
+h1{font-size:15px;font-weight:600;color:var(--mute);margin:0;letter-spacing:-.2px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 14px;gap:8px}
+.card{
+  background:var(--card);
+  backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);
+  border-radius:24px;padding:18px;margin-bottom:14px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow),inset 0 1px 0 var(--spec)
+}
+h2{font-size:16px;margin:0 0 12px;font-weight:700;letter-spacing:-.2px}
 .hero{display:flex;gap:16px;align-items:center}
-.big{font-size:40px;font-weight:700;letter-spacing:-1px;line-height:1}
+.big{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1.05}
 .sub{color:var(--mute);font-size:13px}
-.ring{flex:none;width:112px;height:112px}
+.ring{flex:none;width:112px;height:112px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.06))}
 .row{display:flex;justify-content:space-between;gap:8px}
-.stat{flex:1;background:var(--chip);border-radius:12px;padding:10px 12px}
-.stat b{display:block;font-size:17px}
+.stat{flex:1;background:var(--chip);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--spec);border-radius:16px;padding:10px 12px}
+.stat b{display:block;font-size:17px;margin-top:2px}
 .stat span{font-size:12px;color:var(--mute)}
-.add input{width:100%;font:inherit;font-size:26px;font-weight:700;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--chip);color:var(--ink);outline:none}
-.add input:focus,.add input.nudge{border-color:var(--acc)}
+.add input{width:100%;font:inherit;font-size:26px;font-weight:700;padding:12px 14px;border-radius:16px;border:1.5px solid var(--edge);background:var(--chip);color:var(--ink);outline:none;box-shadow:inset 0 1px 0 var(--spec);transition:border-color .18s,box-shadow .18s}
+.add input:focus,.add input.nudge{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.cat{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:14px;padding:10px 2px;font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cat{border:1px solid var(--edge);background:var(--chip);color:var(--ink);border-radius:16px;padding:11px 4px;min-height:60px;font:inherit;font-size:12px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;box-shadow:inset 0 1px 0 var(--spec);transition:transform .14s,background .14s}
 .cat i{font-style:normal;font-size:22px}
-.cat:active{transform:scale(.94);background:var(--acc);color:var(--bg)}
+.cat:active{transform:scale(.94);background:var(--acc);color:var(--card-solid)}
 .cat:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .meta{display:flex;gap:8px;margin-top:10px;align-items:center}
-.meta input{font-size:14px;font-weight:400;padding:8px 10px;border-width:1px}
-.tabs{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px;margin-bottom:12px}
-.tabs button{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;padding:5px 12px;border-radius:8px;cursor:pointer}
-.tabs button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.meta input{font-size:14px;font-weight:400;padding:9px 12px;border-width:1px;border-radius:14px}
+.tabs{display:inline-flex;background:var(--chip);border:1px solid var(--edge);border-radius:14px;padding:4px;margin-bottom:12px;box-shadow:inset 0 1px 0 var(--spec)}
+.tabs button{border:0;background:none;color:var(--mute);font:inherit;font-size:13px;padding:6px 12px;border-radius:10px;cursor:pointer;transition:background .18s,color .18s}
+.tabs button.on{background:var(--card-solid);color:var(--ink);font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.10)}
+
+/* Floating Liquid Glass Bottom Dock */
+.dock{
+  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  width:min(calc(100% - 24px),460px);z-index:40;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;
+  border-radius:28px;background:var(--dock);
+  backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);
+  border:1px solid var(--line);
+  box-shadow:0 14px 36px rgba(0,0,0,.16),inset 0 1px 0 var(--spec)
+}
+.dock button{
+  border:0;background:transparent;color:var(--mute);font:inherit;font-size:11px;font-weight:600;
+  padding:7px 4px;border-radius:22px;cursor:pointer;min-height:50px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform .14s,background .18s,color .18s
+}
+.dock button i{font-style:normal;font-size:19px;line-height:1}
+.dock button.on{background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 1px 0 var(--spec)}
+.dock button:active{transform:scale(.94)}
+
 .legend{margin-top:10px;display:grid;gap:6px}
-.lg{display:flex;align-items:center;gap:8px;font-size:14px}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
 .lg s{width:10px;height:10px;border-radius:50%;flex:none}
-.lg{white-space:nowrap}.lg em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap;padding-left:8px}
+.lg em{margin-left:auto;font-style:normal;font-weight:700;white-space:nowrap;padding-left:8px}
 .lg small{color:var(--mute);width:38px;text-align:right}
 .donutwrap{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
-.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--edge)}
 .item:first-of-type{border-top:0}
-.item .ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none}
+.item .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex:none;box-shadow:inset 0 1px 0 var(--spec)}
 .item .t{flex:1;min-width:0}.item .t div{font-size:14px}.item .t small{color:var(--mute)}
 .item b{font-size:15px}
-.nt{font-size:13px;color:var(--ink);cursor:pointer;padding:1px 0}.nt.e{color:var(--acc)}
-.del{border:1px solid var(--line);background:var(--chip);color:var(--bad);font:inherit;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:10px}
-.link{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:13px;border-radius:10px;padding:6px 12px;cursor:pointer}
-dialog{border:0;border-radius:18px;padding:20px;background:var(--card);color:var(--ink);width:min(92vw,360px)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-dialog label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
-dialog input{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
-dialog select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
-.empty{color:var(--mute);font-size:14px;text-align:center;padding:14px 0}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 28px);text-align:center;z-index:50}
+.nt{font-size:13px;color:var(--ink);cursor:pointer;padding:2px 0}.nt.e{color:var(--acc)}
+.del{border:1px solid var(--edge);background:var(--chip);color:var(--bad);font:inherit;font-size:12px;cursor:pointer;padding:7px 11px;min-height:34px;border-radius:12px}
+.link{border:1px solid var(--edge);background:var(--chip);color:var(--ink);font:inherit;font-size:13px;font-weight:500;border-radius:14px;padding:8px 13px;min-height:38px;cursor:pointer;box-shadow:inset 0 1px 0 var(--spec);transition:transform .14s}
+.link:active{transform:scale(.96)}
+
+/* Bottom-sheet friendly Glass Dialogs */
+dialog{
+  border:1px solid var(--line);border-radius:26px;padding:20px;
+  background:var(--card);color:var(--ink);width:min(94vw,420px);
+  backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);
+  box-shadow:0 24px 60px rgba(0,0,0,.28),inset 0 1px 0 var(--spec);
+  max-height:88vh;overflow-y:auto
+}
+@media (max-width:600px){
+  dialog{margin:auto auto 0;width:100vw;max-width:100vw;border-radius:28px 28px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+}
+dialog::backdrop{background:rgba(8,16,24,.45);backdrop-filter:blur(4px)}
+dialog label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 4px}
+dialog input,dialog select{width:100%;font:inherit;padding:11px 12px;border-radius:14px;border:1px solid var(--edge);background:var(--chip);color:var(--ink);box-shadow:inset 0 1px 0 var(--spec)}
+.empty{color:var(--mute);font-size:14px;text-align:center;padding:16px 0}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--card-solid);padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100vw - 28px);text-align:center;z-index:50;box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.smartbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);align-items:center}
-.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--ink)}
-.pill.ok{background:rgba(31,157,107,.14);color:var(--ok)}
-.pill.warn{background:rgba(224,160,43,.16);color:var(--warn)}
-.pill.bad{background:rgba(214,69,69,.14);color:var(--bad)}
+.smartbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--edge);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--edge);color:var(--ink)}
+.pill.ok{background:rgba(24,146,98,.15);border-color:rgba(24,146,98,.25);color:var(--ok)}
+.pill.warn{background:rgba(207,138,23,.16);border-color:rgba(207,138,23,.25);color:var(--warn)}
+.pill.bad{background:rgba(214,69,69,.15);border-color:rgba(214,69,69,.25);color:var(--bad)}
 .qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.qchip{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.qchip{border:1px solid var(--edge);background:var(--chip);color:var(--ink);font:inherit;font-size:12px;padding:6px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 1px 0 var(--spec)}
 .qchip:hover{border-color:var(--acc)}
-.pbar{height:8px;border-radius:999px;background:var(--chip);overflow:hidden;margin-top:5px}
+.pbar{height:8px;border-radius:999px;background:var(--chip);border:1px solid var(--edge);overflow:hidden;margin-top:5px}
 .pbar>i{display:block;height:100%;border-radius:999px;background:var(--acc);transition:width .25s}
 .srch{display:flex;gap:8px;margin-bottom:10px}
-.srch input,.srch select{font:inherit;font-size:13px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)}
+.srch input,.srch select{font:inherit;font-size:13px;padding:9px 11px;border-radius:14px;border:1px solid var(--edge);background:var(--chip);color:var(--ink)}
 .srch input{flex:1;min-width:0}
-.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--ink);cursor:pointer}
-.chk input{width:auto;margin:0;accent-color:var(--acc)}
+.chk{display:flex;align-items:flex-start;gap:10px;margin-top:12px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer}
+.chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
+.chk small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
 .presets{display:flex;gap:6px;margin-top:8px}
-.presets button{flex:1;font-size:12px;padding:5px 6px}
-.limrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.presets button{flex:1;font-size:12px;padding:6px 4px;min-height:34px}
+.limrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--edge)}
 .limrow:first-of-type{border-top:0}
-.limrow input{width:96px;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);text-align:right}
-.editbtn{border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;padding:6px 9px;border-radius:10px}
+.limrow input{width:96px;font:inherit;font-size:13px;padding:7px 9px;border-radius:12px;border:1px solid var(--edge);background:var(--chip);color:var(--ink);text-align:right}
+.editbtn{border:1px solid var(--edge);background:var(--chip);color:var(--ink);font:inherit;font-size:12px;cursor:pointer;padding:7px 10px;min-height:34px;border-radius:12px}
 .alerts{display:grid;gap:6px;margin-top:10px}
-.alert{font-size:12px;padding:7px 10px;border-radius:10px;background:rgba(224,160,43,.14);color:var(--warn);font-weight:500}
+.alert{font-size:12px;padding:8px 11px;border-radius:14px;background:rgba(207,138,23,.14);color:var(--warn);font-weight:600}
 .alert.bad{background:rgba(214,69,69,.14);color:var(--bad)}
+.help{font-size:12px;color:var(--mute);margin-top:4px;line-height:1.35}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<div class="top"><h1 id="dateLabel"></h1><div style="display:flex;gap:6px"><button type="button" class="link" id="themeBtn" aria-label="Toggle theme" title="Theme">🌓</button><button type="button" class="link" id="setBtn">Budget settings</button></div></div>
-<div class="tabs" id="nav" style="display:flex;margin-bottom:14px"><button data-p="b" class="on" style="flex:1;padding:8px">Budget</button><button data-p="m" style="flex:1;padding:8px">Smart</button><button data-p="s" style="flex:1;padding:8px">Savings</button></div>
+<div class="top"><h1 id="dateLabel"></h1><button type="button" class="link" id="themeBtn" aria-label="Change appearance" style="min-height:34px;padding:5px 11px;font-size:12px">🌓 Auto</button></div>
 
 <div id="pgB"><section class="card">
   <div class="hero">
@@ -111,27 +182,27 @@ dialog select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px
 </section>
 
 <section class="card add">
-  <h2>Add expense</h2>
-  <input id="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="Amount" aria-label="Amount">
-  <input id="note" type="text" maxlength="60" placeholder="Add a note (optional), e.g. lunch" aria-label="Note" style="font-size:15px;font-weight:400;padding:10px 14px;margin-top:8px;border-width:1px">
+  <h2>Add spending</h2>
+  <input id="amt" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter amount" aria-label="Amount">
+  <input id="note" type="text" maxlength="60" placeholder="What was it for? (optional)" aria-label="Note" style="font-size:15px;font-weight:400;padding:10px 14px;margin-top:8px;border-width:1px">
   <div class="qchips" id="quickChips" hidden></div>
   <div class="cats" id="cats"></div>
   
-  <button type="button" class="cat" id="saveBtn" style="width:100%;flex-direction:row;justify-content:center;gap:8px;margin-top:8px;border-color:var(--ok);color:var(--ok);font-size:14px;font-weight:700"><i>🐷</i>Add to savings</button>
+  <button type="button" class="cat" id="saveBtn" style="width:100%;flex-direction:row;justify-content:center;gap:8px;margin-top:10px;border-color:var(--ok);color:var(--ok);font-size:14px;font-weight:700;min-height:48px"><i>🐷</i>Add to savings instead</button>
   <div class="meta"><span class="sub">Date</span><input id="dt" type="date"></div>
-  <div class="sub" style="margin-top:8px">Type the amount, then tap a category. Or tap Add to savings to set it aside.</div>
+  <div class="help" style="margin-top:8px">Enter an amount, then tap a category — or put it into savings.</div>
 </section>
 
 <section class="card">
-  <div class="row" style="align-items:center;margin-bottom:12px"><div class="tabs" id="vtabs" style="margin:0"><button data-v="week" id="vPeriodBtn" class="on">This week</button><button data-v="month">This month</button></div><button class="link" id="editBud">✏️ Set / edit budget</button></div>
+  <div class="row" style="align-items:center;margin-bottom:12px"><div class="tabs" id="vtabs" style="margin:0"><button data-v="week" id="vPeriodBtn" class="on">This week</button><button data-v="month">This month</button></div><button type="button" class="link" id="editBud">✏️ Change budget</button></div>
   <div class="row">
     <div class="stat"><span>Spent</span><b id="mSpent"></b></div>
     <div class="stat"><span>Budget</span><b id="mBudget"></b></div>
     <div class="stat"><span id="mLeftL">Left</span><b id="mLeft"></b></div>
   </div>
   <div class="row" style="margin-top:8px">
-    <div class="stat"><span>Daily avg</span><b id="mAvg"></b></div>
-    <div class="stat"><span id="mProjL">Projected</span><b id="mProj"></b></div>
+    <div class="stat"><span>Daily average</span><b id="mAvg"></b></div>
+    <div class="stat"><span id="mProjL">Expected at end</span><b id="mProj"></b></div>
   </div>
   <div class="sub" id="mNote" style="margin-top:10px"></div>
 </section>
@@ -139,98 +210,106 @@ dialog select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px
 <section class="card">
   <h2>Daily spending</h2>
   <div style="overflow-x:auto"><svg id="bars" style="width:100%;height:190px;display:block"></svg></div>
-  <div class="sub" id="barsNote" style="margin-top:6px">Dashed line is your daily budget.</div>
+  <div class="sub" id="barsNote" style="margin-top:6px">Dashed line shows today's limit.</div>
 </section>
 
 <section class="card">
-  <h2>By category</h2>
+  <h2>Spending by category</h2>
   <div class="tabs" id="tabs"><button data-r="today" class="on">Today</button><button data-r="week" id="cPeriodBtn">This week</button><button data-r="month">This month</button></div>
   <div class="donutwrap"><svg id="donut" viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"></svg><div class="legend" id="legend" style="flex:1;min-width:215px"></div></div>
 </section>
 
 <section class="card">
-  <h2>Recent expenses</h2>
+  <h2>Recent activity</h2>
   <div class="srch">
     <input id="expSearch" type="search" placeholder="Search notes or amount..." aria-label="Search expenses">
     <select id="expCatFilter" aria-label="Filter by category"><option value="">All categories</option></select>
   </div>
   <div id="list"></div>
-<div class="row" style="margin-top:10px"><button class="link" id="moreBtn">Show all</button><button class="link" id="clrBtn" style="color:var(--bad);margin-left:auto">Clear all expenses</button></div></section>
+<div class="row" style="margin-top:10px"><button class="link" id="moreBtn">Show all</button><button class="link" id="clrBtn" style="color:var(--bad);margin-left:auto">Clear all</button></div></section>
 </div>
 
 <div id="pgM" hidden>
 <section class="card">
-  <h2>Smart Insights</h2>
+  <h2>At a glance</h2>
   <div id="insightsBox"></div>
 </section>
 
 <section class="card">
-  <h2>Category limits <span class="sub" style="font-weight:400">(for active period)</span></h2>
-  <div class="sub" style="margin-bottom:8px">Set optional spending caps to get warned before overspending.</div>
+  <h2>Spending limits</h2>
+  <div class="sub" style="margin-bottom:8px">Set a max amount for any category to get a warning before you spend too much.</div>
   <div id="catLimits"></div>
 </section>
 
 <section class="card add">
-  <h2>Recurring bills &amp; auto-expenses</h2>
-  <div class="sub" style="margin-bottom:8px">Scheduled expenses log automatically on their due date.</div>
+  <h2>Repeat bills</h2>
+  <div class="sub" style="margin-bottom:8px">Bills you pay regularly, like rent or internet. Turn on auto-add so you never forget them.</div>
   <div class="row">
-    <input id="rAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="Amount" aria-label="Recurring amount" style="font-size:16px;padding:9px 11px;border-width:1px">
-    <select id="rCat" aria-label="Recurring category" style="font:inherit;font-size:14px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink)"></select>
+    <input id="rAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="Amount" aria-label="Bill amount" style="font-size:16px;padding:10px 12px;border-width:1px">
+    <select id="rCat" aria-label="Bill category" style="font:inherit;font-size:14px;padding:10px 11px;border-radius:14px;border:1px solid var(--edge);background:var(--chip);color:var(--ink)"></select>
   </div>
-  <input id="rNote" type="text" maxlength="60" placeholder="Name (e.g. Internet, Bus pass, Rent)" aria-label="Recurring name" style="font-size:14px;font-weight:400;padding:9px 11px;margin-top:8px;border-width:1px">
+  <input id="rNote" type="text" maxlength="60" placeholder="Bill name (e.g. Internet, Rent, Bus pass)" aria-label="Bill name" style="font-size:14px;font-weight:400;padding:10px 12px;margin-top:8px;border-width:1px">
   <div class="row" style="margin-top:8px;align-items:center">
-    <select id="rFreq" aria-label="Frequency" style="flex:1;font:inherit;font-size:14px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink)">
-      <option value="weekly">Weekly</option>
-      <option value="monthly">Monthly</option>
-      <option value="daily">Daily</option>
+    <select id="rFreq" aria-label="How often" style="flex:1;font:inherit;font-size:14px;padding:10px 11px;border-radius:14px;border:1px solid var(--edge);background:var(--chip);color:var(--ink)">
+      <option value="weekly">Every week</option>
+      <option value="monthly">Every month</option>
+      <option value="daily">Every day</option>
     </select>
-    <input id="rDate" type="date" aria-label="Next due date" style="flex:1;font-size:14px;font-weight:400;padding:8px 10px;border-width:1px">
+    <input id="rDate" type="date" aria-label="Next due date" style="flex:1;font-size:14px;font-weight:400;padding:9px 11px;border-width:1px">
   </div>
-  <label class="chk"><input id="rAuto" type="checkbox" checked> Auto-log on due date</label>
-  <button type="button" class="cat" id="rAddBtn" style="width:100%;flex-direction:row;justify-content:center;gap:8px;margin-top:10px;border-color:var(--acc);color:var(--acc);font-size:14px;font-weight:700">➕ Add recurring bill</button>
+  <label class="chk"><input id="rAuto" type="checkbox" checked><div>Add automatically on due date<small>Records this bill for you when the date arrives.</small></div></label>
+  <button type="button" class="cat" id="rAddBtn" style="width:100%;flex-direction:row;justify-content:center;gap:8px;margin-top:12px;border-color:var(--acc);color:var(--acc);font-size:14px;font-weight:700;min-height:48px">➕ Add repeat bill</button>
   <div id="recList" style="margin-top:12px"></div>
 </section>
 
 <section class="card">
-  <h2>Backup &amp; export</h2>
-  <div class="sub" style="margin-bottom:10px">Keep a copy of your expenses, savings, and budget settings.</div>
+  <h2>Save &amp; restore</h2>
+  <div class="sub" style="margin-bottom:10px">Download your expenses for Excel, or save a backup copy to move to another phone.</div>
   <div class="row" style="flex-wrap:wrap">
-    <button type="button" class="link" id="expCsvBtn" style="flex:1">📄 Export CSV</button>
-    <button type="button" class="link" id="expJsonBtn" style="flex:1">💾 Backup JSON</button>
-    <button type="button" class="link" id="impJsonBtn" style="flex:1">📥 Restore JSON</button>
-    <input type="file" id="impFile" accept="application/json,.json" hidden>
+    <button type="button" class="link" id="expCsvBtn" style="flex:1">📊 Save for Excel</button>
+    <button type="button" class="link" id="expJsonBtn" style="flex:1">💾 Save backup</button>
+    <button type="button" class="link" id="impJsonBtn" style="flex:1">📥 Restore backup</button>
+    <input type="file" id="impFile" accept=".json,application/json" hidden>
   </div>
 </section>
 </div>
 
 <div id="pgS" hidden>
-<section class="card add"><h2>Savings balance</h2><div class="big" id="svBal"></div><div class="sub" id="svNote" style="margin:6px 0 12px"></div>
+<section class="card add"><h2>Your savings</h2><div class="big" id="svBal"></div><div class="sub" id="svNote" style="margin:6px 0 12px"></div>
 <div id="svGoalBox" style="margin-bottom:12px"></div>
-<input id="sAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="Amount" aria-label="Amount">
+<input id="sAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="Enter amount" aria-label="Amount">
 <input id="sNote" type="text" maxlength="60" placeholder="Add a note (optional)" aria-label="Note" style="font-size:15px;font-weight:400;padding:10px 14px;margin-top:8px;border-width:1px">
-<button type="button" class="cat" id="sAddBtn" style="width:100%;flex-direction:row;justify-content:center;gap:8px;margin-top:8px;border-color:var(--ok);color:var(--ok);font-size:14px;font-weight:700"><i>🐷</i>Add to savings</button>
+<button type="button" class="cat" id="sAddBtn" style="width:100%;flex-direction:row;justify-content:center;gap:8px;margin-top:10px;border-color:var(--ok);color:var(--ok);font-size:14px;font-weight:700;min-height:48px"><i>🐷</i>Add to savings</button>
 <div class="meta"><span class="sub">Date</span><input id="sDt" type="date"></div>
-<div style="margin:16px 0 0;font-weight:700;font-size:14px">Spend from savings</div><div class="sub">Tap a category to take the amount out of your savings.</div>
+<div style="margin:18px 0 0;font-weight:700;font-size:14px">Use money from savings</div><div class="sub">Tap a category to pay for something using your savings.</div>
 <div class="cats" id="sCats"></div></section>
 <section class="card"><h2>Savings goal</h2>
+<div class="sub" style="margin-bottom:8px">Set a target you are saving toward.</div>
 <div class="row">
-  <input id="gName" type="text" maxlength="40" placeholder="Goal name (e.g. Emergency fund)" aria-label="Goal name" style="flex:1;font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)">
-  <input id="gAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="Target" aria-label="Goal target amount" style="width:120px;font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--chip);color:var(--ink)">
+  <input id="gName" type="text" maxlength="40" placeholder="Goal name (e.g. Emergency fund)" aria-label="Goal name" style="flex:1;font:inherit;font-size:14px;padding:10px 12px;border-radius:14px;border:1px solid var(--edge);background:var(--chip);color:var(--ink)">
+  <input id="gAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="Target" aria-label="Goal target amount" style="width:120px;font:inherit;font-size:14px;padding:10px 12px;border-radius:14px;border:1px solid var(--edge);background:var(--chip);color:var(--ink)">
 </div>
-<button type="button" class="link" id="gSaveBtn" style="margin-top:8px;width:100%;background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700">Save goal</button>
+<button type="button" class="link" id="gSaveBtn" style="margin-top:10px;width:100%;background:var(--acc);color:var(--card-solid);border-color:var(--acc);font-weight:700;min-height:44px">Save goal</button>
 </section>
 <section class="card"><h2>Savings history</h2><div class="row"><div class="stat"><span>Total saved</span><b id="svTotal"></b></div><div class="stat"><span id="svPL">This week</span><b id="svPeriod"></b></div></div><div id="svList" style="margin-top:8px"></div>
 <div class="row" style="margin-top:10px"><button class="link" id="svMoreBtn" hidden>Show all</button></div>
 </section></div>
 </main>
 
+<nav class="dock" id="nav" aria-label="Main navigation">
+  <button type="button" data-p="b" class="on"><i>🏠</i>Today</button>
+  <button type="button" data-p="m"><i>📊</i>Plan</button>
+  <button type="button" data-p="s"><i>🐷</i>Savings</button>
+  <button type="button" id="setBtn"><i>⚙️</i>Budget</button>
+</nav>
+
 <dialog id="dlg">
   <form method="dialog" id="setForm">
-    <h2>Budget settings</h2>
-    <label for="sBud">Budget amount</label><input id="sBud" type="number" inputmode="decimal" min="0" step="any">
+    <h2>Budget setup</h2>
+    <label for="sBud">Total budget</label><input id="sBud" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 5500">
     <div class="row">
-      <div style="flex:1"><label for="sStart">From</label><input id="sStart" type="date"></div>
-      <div style="flex:1"><label for="sEnd">To</label><input id="sEnd" type="date"></div>
+      <div style="flex:1"><label for="sStart">Starts on</label><input id="sStart" type="date"></div>
+      <div style="flex:1"><label for="sEnd">Ends on</label><input id="sEnd" type="date"></div>
     </div>
     <div class="presets">
       <button type="button" class="link" data-days="7">1 week</button>
@@ -239,26 +318,27 @@ dialog select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px
       <button type="button" class="link" data-days="month">Month end</button>
     </div>
     <div class="sub" id="sHint" style="margin-top:6px"></div>
-    <label for="sMode">Daily budget calculation</label>
+    <label for="sMode">Daily limit style</label>
     <select id="sMode">
-      <option value="smart">Smart (auto-adjusts from remaining balance)</option>
-      <option value="fixed">Fixed (total budget ÷ total days)</option>
+      <option value="smart">Auto-adjust each day</option>
+      <option value="fixed">Same limit every day</option>
     </select>
-    <label class="chk"><input id="sRenew" type="checkbox"> Auto-renew period when it ends</label>
-    <label class="chk"><input id="sRoll" type="checkbox"> Roll over unspent balance on renew</label>
-    <label for="sCur">Currency symbol</label><input id="sCur" type="text" maxlength="4">
-    <div style="display:flex;gap:8px;margin-top:16px"><button type="button" class="link" id="sCancel" style="flex:1">Cancel</button><button type="submit" class="link" id="sSave" value="ok" style="flex:1;background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700">Save</button></div>
+    <div class="help" id="sModeHelp">If you spend less or more today, tomorrow's daily limit adjusts automatically.</div>
+    <label class="chk"><input id="sRenew" type="checkbox"><div>Start next budget automatically<small>Begins a new budget with the same amount when this one ends.</small></div></label>
+    <label class="chk"><input id="sRoll" type="checkbox"><div>Carry over leftover money<small>Adds any unspent money (or subtracts overspending) into the next budget.</small></div></label>
+    <label for="sCur">Currency symbol</label><input id="sCur" type="text" maxlength="4" placeholder="Rs">
+    <div style="display:flex;gap:8px;margin-top:18px"><button type="button" class="link" id="sCancel" style="flex:1">Cancel</button><button type="submit" class="link" id="sSave" value="ok" style="flex:1;background:var(--acc);color:var(--card-solid);border-color:var(--acc);font-weight:700">Save</button></div>
   </form>
 </dialog>
 
 <dialog id="expDlg">
   <form method="dialog" id="expForm">
-    <h2>Edit expense</h2>
+    <h2>Edit spending</h2>
     <label for="eAmt">Amount</label><input id="eAmt" type="number" inputmode="decimal" min="0" step="any">
     <label for="eCat">Category</label><select id="eCat"></select>
     <label for="eDate">Date</label><input id="eDate" type="date">
     <label for="eNote">Note</label><input id="eNote" type="text" maxlength="60">
-    <div style="display:flex;gap:8px;margin-top:16px"><button type="button" class="link" id="eCancel" style="flex:1">Cancel</button><button type="submit" class="link" value="ok" style="flex:1;background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700">Update</button></div>
+    <div style="display:flex;gap:8px;margin-top:18px"><button type="button" class="link" id="eCancel" style="flex:1">Cancel</button><button type="submit" class="link" value="ok" style="flex:1;background:var(--acc);color:var(--card-solid);border-color:var(--acc);font-weight:700">Update</button></div>
   </form>
 </dialog>
 <div class="toast" id="toast"></div>
@@ -322,13 +402,13 @@ function applyTheme(){
     if(th==='auto')root.removeAttribute('data-theme');
     else root.setAttribute('data-theme',th);
   }
-  $('themeBtn').textContent=th==='light'?'☀️':th==='dark'?'🌙':'🌓';
-  $('themeBtn').title=`Theme: ${th}`;
+  $('themeBtn').textContent=th==='light'?'☀️ Light':th==='dark'?'🌙 Dark':'🌓 Auto';
+  $('themeBtn').title=`Appearance: ${th}`;
 }
 $('themeBtn').onclick=()=>{
   const order=['auto','light','dark'];
   S.opt.theme=order[(order.indexOf(S.opt.theme||'auto')+1)%3];
-  save();applyTheme();toast('Theme: '+S.opt.theme);
+  save();applyTheme();toast(S.opt.theme==='auto'?'Appearance: Match phone':S.opt.theme==='light'?'Appearance: Light':'Appearance: Dark');
 };
 
 function nextRecDate(d,freq){return freq==='daily'?addDays(d,1):freq==='monthly'?addMonths(d,1):addDays(d,7)}
@@ -460,7 +540,7 @@ $('clrBtn').onclick=()=>{
   render();
 };
 
-$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('nav').children].forEach(x=>x.classList.toggle('on',x===b));$('pgB').hidden=b.dataset.p!=='b';$('pgM').hidden=b.dataset.p!=='m';$('pgS').hidden=b.dataset.p!=='s';window.scrollTo(0,0)});
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;[...$('nav').children].forEach(x=>{if(x.dataset.p)x.classList.toggle('on',x===b)});$('pgB').hidden=b.dataset.p!=='b';$('pgM').hidden=b.dataset.p!=='m';$('pgS').hidden=b.dataset.p!=='s';window.scrollTo(0,0)});
 $('amt').addEventListener('input',()=>$('amt').classList.remove('nudge'));
 $('sAmt').addEventListener('input',()=>$('sAmt').classList.remove('nudge'));
 $('rAmt').addEventListener('input',()=>$('rAmt').classList.remove('nudge'));
@@ -537,7 +617,7 @@ $('rAddBtn').onclick=()=>{
   $('rAmt').value='';$('rNote').value='';
   const logged=syncRecurring();
   save();
-  toast(logged?`Recurring bill added (${logged} logged)`:'Recurring bill added');
+  toast(logged?`Repeat bill added (${logged} recorded)`:'Repeat bill added');
   render();
 };
 
@@ -548,16 +628,16 @@ $('recList').addEventListener('click',e=>{
   if(act==='log'){
     S.exp.push({id:nextId(),amt:r.amt,cat:r.cat,date:today(),note:r.note,recId:r.id});
     if(r.nextDate<=today())r.nextDate=nextRecDate(today(),r.freq);
-    save();toast('Logged '+fmt(r.amt)+' ('+(r.note||r.cat)+')');render();
+    save();toast('Recorded '+fmt(r.amt)+' ('+(r.note||r.cat)+')');render();
   }else if(act==='toggle'){
-    r.auto=!r.auto;save();toast(r.auto?'Auto-log enabled':'Auto-log paused');render();
+    r.auto=!r.auto;save();toast(r.auto?'Auto-add turned on':'Auto-add paused');render();
   }else if(act==='del'){
-    S.rec=S.rec.filter(x=>x.id!==r.id);save();toast('Recurring bill removed');render();
+    S.rec=S.rec.filter(x=>x.id!==r.id);save();toast('Repeat bill removed');render();
   }
 });
 
 function downloadFile(name,content,mime){
-  if(typeof Blob==='undefined'||typeof URL==='undefined'||!URL.createObjectURL){toast('Export not supported here');return}
+  if(typeof Blob==='undefined'||typeof URL==='undefined'||!URL.createObjectURL){toast('Download is not supported here');return}
   const blob=new Blob([content],{type:mime});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=name;
@@ -571,11 +651,11 @@ $('expCsvBtn').onclick=()=>{
     rows.push([csvCell(x.date),csvCell(x.cat),x.amt,csvCell(x.note||'')].join(','));
   });
   downloadFile(`daily-budget-${today()}.csv`,rows.join('\n'),'text/csv;charset=utf-8');
-  toast('CSV exported');
+  toast('Spreadsheet saved');
 };
 $('expJsonBtn').onclick=()=>{
   downloadFile(`daily-budget-backup-${today()}.json`,JSON.stringify(S,null,2),'application/json');
-  toast('Backup downloaded');
+  toast('Backup file saved');
 };
 $('impJsonBtn').onclick=()=>$('impFile').click();
 $('impFile').addEventListener('change',e=>{
@@ -586,7 +666,7 @@ $('impFile').addEventListener('change',e=>{
       const p=JSON.parse(String(rd.result||''));
       if(!p||typeof p!=='object'||!Array.isArray(p.exp))throw new Error('Invalid');
       S=sanitizeState(p);save();applyTheme();render();toast('Backup restored');
-    }catch(err){toast('Invalid backup file')}
+    }catch(err){toast('Could not read that backup file')}
   };
   rd.readAsText(f);
   e.target.value='';
@@ -599,7 +679,12 @@ const updateSetHint=()=>{
   if(en<st){$('sHint').textContent='End date must be on or after start date.';$('sHint').style.color='var(--bad)';return}
   const days=diffDays(st,en)+1;
   $('sHint').style.color='var(--mute)';
-  $('sHint').textContent=`${days} day${days>1?'s':''}${days===7?' (1 week)':''}`+(Number.isFinite(b)&&b>0?` · base ${cur} ${Math.round(b/days).toLocaleString()}/day`:'');
+  $('sHint').textContent=`${days} day${days>1?'s':''}${days===7?' (1 week)':''}`+(Number.isFinite(b)&&b>0?` · ${cur} ${Math.round(b/days).toLocaleString()} per day`:'');
+};
+const updateModeHelp=()=>{
+  $('sModeHelp').textContent=$('sMode').value==='fixed'
+    ?'Splits your total budget evenly across every day, without changing based on past days.'
+    :'If you spend less or more today, tomorrow\'s daily limit updates automatically.';
 };
 const openSet=()=>{
   const t=today();
@@ -613,6 +698,7 @@ const openSet=()=>{
   $('sStart').value=st;
   $('sEnd').value=en;
   $('sMode').value=S.opt.smartDaily?'smart':'fixed';
+  updateModeHelp();
   $('sRenew').checked=!!S.opt.autoRenew;
   $('sRoll').checked=!!S.opt.rollover;
   $('sRoll').disabled=!$('sRenew').checked;
@@ -622,6 +708,7 @@ const openSet=()=>{
   $('sBud').select();
 };
 $('setBtn').onclick=openSet;$('editBud').onclick=openSet;
+$('sMode').addEventListener('change',updateModeHelp);
 $('sCancel').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('sRenew').addEventListener('change',()=>{$('sRoll').disabled=!$('sRenew').checked});
@@ -715,7 +802,7 @@ function render(){
     else{wsK=td;weK=addDays(td,6)}
     daysTotal=7;wkB=0;
   }
-  const ws=parseDate(wsK),we=parseDate(weK),isWeek=daysTotal===7,pName=isWeek?'This week':'This period';
+  const ws=parseDate(wsK),we=parseDate(weK),isWeek=daysTotal===7,pName=isWeek?'This week':`${daysTotal}-day budget`;
   $('vPeriodBtn').textContent=pName;$('cPeriodBtn').textContent=pName;
   $('dateLabel').textContent=now.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
 
@@ -736,11 +823,11 @@ function render(){
   $('todayAmt').textContent=fmt(tSum);
   const leftT=daily-tSum;
   if(wkB<=0){
-    $('todayNote').innerHTML=`No budget for this ${isWeek?'week':'period'}. Tap Set / edit budget to add one.`;
+    $('todayNote').innerHTML=`No budget set for ${isWeek?'this week':'these dates'}. Tap Budget below to add one.`;
   }else if(S.opt.smartDaily&&availFromToday<=0){
-    $('todayNote').innerHTML=`<span style="color:var(--bad);font-weight:700">Period budget already used</span> · ${esc(fmt(Math.max(0,-(availFromToday-tSum))))} over`;
+    $('todayNote').innerHTML=`<span style="color:var(--bad);font-weight:700">Budget used up</span> · ${esc(fmt(Math.max(0,-(availFromToday-tSum))))} over`;
   }else{
-    const lbl=S.opt.smartDaily?'smart daily limit':'daily budget';
+    const lbl=S.opt.smartDaily?'daily limit today':'daily budget';
     $('todayNote').innerHTML=leftT>=0?`<span style="color:var(--ok);font-weight:700">${esc(fmt(leftT))} left</span> of ${esc(fmt(daily))} ${lbl}`:`<span style="color:var(--bad);font-weight:700">${esc(fmt(-leftT))} over</span> your ${esc(fmt(daily))} ${lbl}`;
   }
   const pct=daily>0?Math.min(tSum/daily,1):(wkB>0&&S.opt.smartDaily&&availFromToday<=0?1:0);
@@ -755,16 +842,16 @@ function render(){
   let sb='';
   if(wkB>0){
     const paceCls=paceDiff>=-baseDaily*0.1?'ok':paceDiff>=-baseDaily*0.5?'warn':'bad';
-    const paceTxt=paceDiff>=0?`On track · ${fmt(paceDiff)} ahead`:`Pace +${fmt(-paceDiff)} fast`;
+    const paceTxt=paceDiff>=0?`On track · ${fmt(paceDiff)} under`:`Spending fast · ${fmt(-paceDiff)} over`;
     sb+=`<span class="pill ${paceCls}">${esc(paceTxt)}</span>`;
-    sb+=`<span class="pill ${projLeftW>=0?'ok':'bad'}">${projLeftW>=0?'Proj +'+esc(fmt(projLeftW)):'Proj '+esc(fmt(projLeftW))}</span>`;
-    if(streak>0)sb+=`<span class="pill">🔥 ${streak}d streak</span>`;
+    sb+=`<span class="pill ${projLeftW>=0?'ok':'bad'}">${projLeftW>=0?'Likely '+esc(fmt(projLeftW))+' left':'May go '+esc(fmt(-projLeftW))+' over'}</span>`;
+    if(streak>0)sb+=`<span class="pill">🔥 ${streak}-day streak</span>`;
     if(S.opt.smartDaily&&Math.abs(smartDaily-baseDaily)>=1){
       const dDiff=smartDaily-baseDaily;
-      sb+=`<span class="pill">${dDiff>0?'+':''}${esc(fmt(dDiff))}/day vs base</span>`;
+      sb+=`<span class="pill">${dDiff>0?'+'+esc(fmt(dDiff))+'/day extra':esc(fmt(-dDiff))+'/day less'}</span>`;
     }
   }else{
-    sb='<span class="pill">No active budget set</span>';
+    sb='<span class="pill">Tap Budget below to set a limit</span>';
   }
   $('smartBar').innerHTML=sb;
 
@@ -774,8 +861,8 @@ function render(){
     const cap=S.catLim[c.k];if(!cap)return;
     const spent=wkExp.filter(x=>x.cat===c.k).reduce((s,x)=>s+x.amt,0);
     const ratio=spent/cap;
-    if(ratio>=1)alertHtml.push(`<div class="alert bad">🚨 ${esc(c.k)} exceeded limit: ${esc(fmt(spent))} / ${esc(fmt(cap))} (${Math.round(ratio*100)}%)</div>`);
-    else if(ratio>=0.8)alertHtml.push(`<div class="alert">⚠️ ${esc(c.k)} near limit: ${esc(fmt(spent))} / ${esc(fmt(cap))} (${Math.round(ratio*100)}%)</div>`);
+    if(ratio>=1)alertHtml.push(`<div class="alert bad">🚨 ${esc(c.k)} went over your limit: ${esc(fmt(spent))} of ${esc(fmt(cap))} (${Math.round(ratio*100)}%)</div>`);
+    else if(ratio>=0.8)alertHtml.push(`<div class="alert">⚠️ ${esc(c.k)} is close to your limit: ${esc(fmt(spent))} of ${esc(fmt(cap))} (${Math.round(ratio*100)}%)</div>`);
   });
   $('smartAlerts').hidden=!alertHtml.length;
   $('smartAlerts').innerHTML=alertHtml.join('');
@@ -787,7 +874,7 @@ function render(){
     if(!seenQ.has(sig)){seenQ.add(sig);qItems.push(x);if(qItems.length>=4)break}
   }
   $('quickChips').hidden=!qItems.length;
-  $('quickChips').innerHTML=qItems.length?'<span class="sub" style="align-self:center">Quick:</span>'+qItems.map(x=>`<button type="button" class="qchip" data-amt="${x.amt}" data-note="${esc(x.note||'')}">${cat(x.cat).i} ${esc(fmt(x.amt))}${x.note?' · '+esc(x.note):''}</button>`).join(''):'';
+  $('quickChips').innerHTML=qItems.length?'<span class="sub" style="align-self:center">Repeat:</span>'+qItems.map(x=>`<button type="button" class="qchip" data-amt="${x.amt}" data-note="${esc(x.note||'')}">${cat(x.cat).i} ${esc(fmt(x.amt))}${x.note?' · '+esc(x.note):''}</button>`).join(''):'';
 
   // period / month card
   const mBuds=S.wb.filter(w=>weekMonth(w)===ym);
@@ -802,12 +889,12 @@ function render(){
   const avgD=vSum/Math.max(1,elapsed);
   const projFinish=B-(avgD*(isW?daysTotal:dim)+svIn);
   $('mAvg').textContent=fmt(avgD)+'/day';
-  $('mProjL').textContent=B>0?(projFinish>=0?'Est. left':'Est. over'):'Est. spend';
+  $('mProjL').textContent=B>0?(projFinish>=0?'Expected left':'Expected over'):'Expected spend';
   $('mProj').textContent=B>0?fmt(Math.abs(projFinish)):fmt(avgD*(isW?daysTotal:dim));
   $('mProj').style.color=B<=0?'var(--ink)':projFinish>=0?'var(--ok)':'var(--bad)';
   const fd=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
-  const rollNote=isW&&rollInfo?(rollInfo>0?`Includes +${fmt(rollInfo)} rollover. `:`Includes ${fmt(rollInfo)} rollover. `):'';
-  $('mNote').textContent=(isW?(isWeek?`Week: ${fd(ws)} to ${fd(we)}. `:`Period: ${fd(ws)} to ${fd(we)} (${daysTotal} days). `):'')+rollNote+(svIn>0?'Saved '+fmt(svIn)+' so far. ':'')+(B<=0?'No budget added yet. Tap Set / edit budget to add one.':left>=0?(isW?`You can spend about ${fmt(left/dleft)} a day for the remaining ${dleft} day${dleft>1?'s':''}.`:(()=>{const nB=mBuds.length;return `Total of ${nB} budget${nB>1?'s':''} added this month. ${fmt(left)} still unspent.`})()):'You are over '+(isW?(isWeek?'your weekly budget.':'your period budget.'):'the budgets added this month.'));
+  const rollNote=isW&&rollInfo?(rollInfo>0?`Includes +${fmt(rollInfo)} carried over. `:`Includes ${fmt(rollInfo)} carried over. `):'';
+  $('mNote').textContent=(isW?(isWeek?`Week: ${fd(ws)} to ${fd(we)}. `:`Dates: ${fd(ws)} to ${fd(we)} (${daysTotal} days). `):'')+rollNote+(svIn>0?'Saved '+fmt(svIn)+' so far. ':'')+(B<=0?'No budget set yet. Tap Change budget to add one.':left>=0?(isW?`You can spend about ${fmt(left/dleft)} a day for the next ${dleft} day${dleft>1?'s':''}.`:(()=>{const nB=mBuds.length;return `${nB} budget${nB>1?'s':''} added this month. ${fmt(left)} left to spend.`})()):'You spent more than '+(isW?(isWeek?'your weekly budget.':'your budget.'):'your budgets this month.'));
 
   // bars
   const days=Array.from({length:dim},()=>0);
@@ -823,7 +910,7 @@ function render(){
   });
   if(daily>0)b+=`<line x1="0" x2="${W}" y1="${y(daily)}" y2="${y(daily)}" stroke="var(--ink)" stroke-dasharray="4 4" opacity=".6"/>`;
   $('bars').setAttribute('viewBox',`0 0 ${W} ${H}`);$('bars').style.minWidth=Math.min(W,640)+'px';$('bars').innerHTML=b;
-  $('barsNote').textContent=daily>0?(S.opt.smartDaily?`Dashed line is today's smart limit (${fmt(daily)}). Tap any bar for details.`:'Dashed line is your daily budget. Tap any bar for details.'):'Add a budget to see your daily limit. Tap any bar for details.';
+  $('barsNote').textContent=daily>0?(S.opt.smartDaily?`Dashed line shows today's daily limit (${fmt(daily)}). Tap any day for details.`:'Dashed line shows your daily limit. Tap any day for details.'):'Set a budget to see your daily limit line. Tap any day for details.';
 
   // category
   const src=range==='today'?tod:range==='week'?wkExp:mon,tot=src.reduce((s,x)=>s+x.amt,0);
@@ -831,49 +918,50 @@ function render(){
   donut($('donut'),by,tot);
   $('legend').innerHTML=by.length?by.map(d=>`<div class="lg"><s style="background:${d.c}"></s>${esc(d.k)}<em>${esc(fmt(d.v))}</em><small>${Math.round(d.v/tot*100)}%</small></div>`).join(''):'<div class="empty">Nothing spent yet.</div>';
 
-  // smart page: insights, category limits, recurring
+  // plan page: insights, category limits, repeat bills
   let peakDay='—',peakAmt=0;
   days.forEach((v,i)=>{if(v>peakAmt){peakAmt=v;peakDay=`${ym}-${pad(i+1)}`}});
   const topCat=CATS.map(c=>({k:c.k,i:c.i,v:wkExp.filter(x=>x.cat===c.k).reduce((s,x)=>s+x.amt,0)})).sort((a,b)=>b.v-a.v)[0];
   const prevBud=[...S.wb].filter(w=>getEnd(w)<wsK).sort((a,b)=>b.start.localeCompare(a.start))[0];
-  let cmpTxt='No prior period yet';
+  let cmpTxt='Not enough history yet';
   if(prevBud){
     const prevSum=S.exp.filter(x=>x.date>=prevBud.start&&x.date<=getEnd(prevBud)).reduce((s,x)=>s+x.amt,0);
     const prevAvg=prevSum/periodDays(prevBud);
-    if(prevAvg>0){const ch=Math.round((avgDailyW-prevAvg)/prevAvg*100);cmpTxt=ch<=0?`${Math.abs(ch)}% lower daily spend`:`${ch}% higher daily spend`}
+    if(prevAvg>0){const ch=Math.round((avgDailyW-prevAvg)/prevAvg*100);cmpTxt=ch<=0?`${Math.abs(ch)}% less per day`:`${ch}% more per day`}
   }
   const savRate=wkB>0?Math.round(svWkIn/wkB*100):0;
   $('insightsBox').innerHTML=`
     <div class="row" style="margin-bottom:8px">
-      <div class="stat"><span>Mode</span><b>${S.opt.smartDaily?'Smart auto':'Fixed'}</b></div>
-      <div class="stat"><span>Auto-renew</span><b>${S.opt.autoRenew?(S.opt.rollover?'On + Rollover':'On'):'Off'}</b></div>
+      <div class="stat"><span>Daily limit style</span><b>${S.opt.smartDaily?'Auto-adjust':'Same every day'}</b></div>
+      <div class="stat"><span>Next budget</span><b>${S.opt.autoRenew?(S.opt.rollover?'Auto + Carry over':'Starts automatically'):'Manual'}</b></div>
     </div>
     <div class="row" style="margin-bottom:8px">
       <div class="stat"><span>Top category</span><b>${topCat&&topCat.v>0?esc(topCat.i+' '+topCat.k):'—'}</b></div>
-      <div class="stat"><span>Peak day (month)</span><b>${peakAmt>0?esc(peakDay.slice(5))+' · '+esc(fmt(peakAmt)):'—'}</b></div>
+      <div class="stat"><span>Highest spend day</span><b>${peakAmt>0?esc(peakDay.slice(5))+' · '+esc(fmt(peakAmt)):'—'}</b></div>
     </div>
     <div class="row">
-      <div class="stat"><span>Savings rate</span><b>${savRate}%</b></div>
-      <div class="stat"><span>Vs last period</span><b style="font-size:14px">${esc(cmpTxt)}</b></div>
+      <div class="stat"><span>Put into savings</span><b>${savRate}% of budget</b></div>
+      <div class="stat"><span>Compared to last time</span><b style="font-size:14px">${esc(cmpTxt)}</b></div>
     </div>`;
 
   $('catLimits').innerHTML=CATS.map(c=>{
     const cap=S.catLim[c.k]||'',spent=wkExp.filter(x=>x.cat===c.k).reduce((s,x)=>s+x.amt,0);
     const pctL=cap>0?Math.min(100,Math.round(spent/cap*100)):0;
     const barCol=cap>0?(spent>cap?'var(--bad)':spent>=cap*.8?'var(--warn)':'var(--ok)'):'var(--acc)';
-    return `<div class="limrow"><div style="flex:1;min-width:0"><div>${c.i} <b>${esc(c.k)}</b> <span class="sub">${esc(fmt(spent))}${cap>0?' / '+esc(fmt(cap))+' ('+pctL+'%)':''}</span></div>${cap>0?`<div class="pbar"><i style="width:${pctL}%;background:${barCol}"></i></div>`:''}</div><input type="number" min="0" step="any" placeholder="No cap" data-cat="${c.k}" value="${cap}" aria-label="${esc(c.k)} limit"></div>`;
+    return `<div class="limrow"><div style="flex:1;min-width:0"><div>${c.i} <b>${esc(c.k)}</b> <span class="sub">${esc(fmt(spent))}${cap>0?' / '+esc(fmt(cap))+' ('+pctL+'%)':''}</span></div>${cap>0?`<div class="pbar"><i style="width:${pctL}%;background:${barCol}"></i></div>`:''}</div><input type="number" min="0" step="any" placeholder="No limit" data-cat="${c.k}" value="${cap}" aria-label="${esc(c.k)} spending limit"></div>`;
   }).join('');
 
+  const freqLbl={daily:'Every day',weekly:'Every week',monthly:'Every month'};
   $('recList').innerHTML=S.rec.length?S.rec.map(r=>{
     const c=cat(r.cat);
-    return `<div class="item"><div class="ic" style="background:${c.c}26">${c.i}</div><div class="t"><div>${esc(r.note||c.k)} · <b>${esc(fmt(r.amt))}</b></div><small>${esc(r.freq)} · next ${esc(r.nextDate)} · ${r.auto?'Auto':'Paused'}</small></div><button type="button" class="editbtn" data-act="log" data-id="${r.id}">Log</button><button type="button" class="editbtn" data-act="toggle" data-id="${r.id}">${r.auto?'Pause':'Resume'}</button><button type="button" class="del" data-act="del" data-id="${r.id}">✕</button></div>`;
-  }).join(''):'<div class="empty">No recurring bills yet.</div>';
+    return `<div class="item"><div class="ic" style="background:${c.c}26">${c.i}</div><div class="t"><div>${esc(r.note||c.k)} · <b>${esc(fmt(r.amt))}</b></div><small>${esc(freqLbl[r.freq]||r.freq)} · next ${esc(r.nextDate)} · ${r.auto?'Auto on':'Paused'}</small></div><button type="button" class="editbtn" data-act="log" data-id="${r.id}">Add now</button><button type="button" class="editbtn" data-act="toggle" data-id="${r.id}">${r.auto?'Pause':'Auto on'}</button><button type="button" class="del" data-act="del" data-id="${r.id}" aria-label="Remove repeat bill">✕</button></div>`;
+  }).join(''):'<div class="empty">No repeat bills yet.</div>';
 
   // savings & goal
   const dep=S.sav.filter(x=>x.type!=='out').reduce((s,x)=>s+x.amt,0),out=S.sav.filter(x=>x.type==='out').reduce((s,x)=>s+x.amt,0),bal=dep-out;
   $('svTotal').textContent=fmt(dep);$('svBal').textContent=fmt(bal);
-  $('svNote').textContent='Saved '+fmt(dep)+', spent from savings '+fmt(out)+'.';
-  $('svPL').textContent=isW?(isWeek?'Saved this week':'Saved this period'):'Saved this month';$('svPeriod').textContent=fmt(svIn);
+  $('svNote').textContent='Saved '+fmt(dep)+', used from savings '+fmt(out)+'.';
+  $('svPL').textContent=isW?(isWeek?'Saved this week':'Saved this budget'):'Saved this month';$('svPeriod').textContent=fmt(svIn);
   $('gName').value=S.goal.name||'';$('gAmt').value=S.goal.amt||'';
   if(S.goal.amt>0){
     const gp=Math.min(100,Math.max(0,Math.round(bal/S.goal.amt*100)));
@@ -884,7 +972,7 @@ function render(){
   const slSorted=[...S.sav].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
   const sl=slSorted.slice(0,svShowAll?slSorted.length:30);
   $('svMoreBtn').hidden=S.sav.length<=30;$('svMoreBtn').textContent=svShowAll?'Show less':'Show all';
-  $('svList').innerHTML=sl.length?sl.map(x=>`<div class="item"><div class="ic" style="background:#2aa87626">🐷</div><div class="t"><div>${x.type==='out'?'Spent on '+esc(x.cat||'Other'):'Saved'}${x.note?' · '+esc(x.note):''}</div><small>${x.date===td?'Today':esc(x.date)}</small></div><b style="color:${x.type==='out'?'var(--bad)':'var(--ok)'}">${x.type==='out'?'-':'+'}${esc(fmt(x.amt))}</b><button type="button" class="del" data-id="${x.id}" aria-label="Delete saving">Delete</button></div>`).join(''):'<div class="empty">Nothing saved yet. Enter an amount and tap the green button.</div>';
+  $('svList').innerHTML=sl.length?sl.map(x=>`<div class="item"><div class="ic" style="background:#2aa87626">🐷</div><div class="t"><div>${x.type==='out'?'Used for '+esc(x.cat||'Other'):'Saved'}${x.note?' · '+esc(x.note):''}</div><small>${x.date===td?'Today':esc(x.date)}</small></div><b style="color:${x.type==='out'?'var(--bad)':'var(--ok)'}">${x.type==='out'?'-':'+'}${esc(fmt(x.amt))}</b><button type="button" class="del" data-id="${x.id}" aria-label="Delete saving">Delete</button></div>`).join(''):'<div class="empty">Nothing saved yet. Enter an amount above and tap Add to savings.</div>';
 
   // recent expenses with search & filter
   const q=$('expSearch').value.trim().toLowerCase(),cf=$('expCatFilter').value;
@@ -896,13 +984,13 @@ function render(){
   const recSorted=[...filtered].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
   const rec=recSorted.slice(0,showAll?recSorted.length:12);
   $('moreBtn').hidden=filtered.length<=12;$('moreBtn').textContent=showAll?'Show less':'Show all';
-  $('list').innerHTML=rec.length?rec.map(x=>{const c=cat(x.cat);return `<div class="item"><div class="ic" style="background:${c.c}26">${c.i}</div><div class="t"><div>${esc(c.k)}</div><div class="nt${x.note?'':' e'}" data-id="${x.id}" role="button" tabindex="0">${x.note?esc(x.note):'+ Add note'}</div><small>${x.date===td?'Today':esc(x.date)}</small></div><b>${esc(fmt(x.amt))}</b><button type="button" class="editbtn" data-id="${x.id}" aria-label="Edit expense">✏️</button><button type="button" class="del" data-id="${x.id}" aria-label="Delete expense">Delete</button></div>`}).join(''):`<div class="empty">${S.exp.length?'No matching expenses.':'No expenses yet. Enter an amount above and tap a category.'}</div>`;
+  $('list').innerHTML=rec.length?rec.map(x=>{const c=cat(x.cat);return `<div class="item"><div class="ic" style="background:${c.c}26">${c.i}</div><div class="t"><div>${esc(c.k)}</div><div class="nt${x.note?'':' e'}" data-id="${x.id}" role="button" tabindex="0">${x.note?esc(x.note):'+ Add note'}</div><small>${x.date===td?'Today':esc(x.date)}</small></div><b>${esc(fmt(x.amt))}</b><button type="button" class="editbtn" data-id="${x.id}" aria-label="Edit spending">Edit</button><button type="button" class="del" data-id="${x.id}" aria-label="Delete spending">Delete</button></div>`}).join(''):`<div class="empty">${S.exp.length?'No matching items found.':'Nothing spent yet. Enter an amount above and tap a category.'}</div>`;
 }
 
 applyTheme();
 const autoLogged=syncRecurring();
 render();
-if(autoLogged)toast(`Auto-logged ${autoLogged} recurring bill${autoLogged>1?'s':''}`);
+if(autoLogged)toast(`Added ${autoLogged} repeat bill${autoLogged>1?'s':''} automatically`);
 </script>
 </body>
 </html>
