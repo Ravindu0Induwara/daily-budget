@@ -1,5 +1,5 @@
 # Daily Budget
 
-A single-file budget tracker: weekly budgets, one-tap expenses by category, notes, savings page, and charts. Data is stored in the browser (localStorage).
+A single-file smart budget tracker: auto-adjusting daily limits, custom/auto-renewing budget periods, recurring bills, category limits, savings goals, charts, and CSV/JSON backup. Data is stored in the browser (localStorage).
 
 Open `index.html` in a browser, or host it with GitHub Pages.
